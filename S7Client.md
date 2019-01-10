@@ -1,0 +1,1 @@
+Use an object of type S7Client in order to communicate with a PLC
