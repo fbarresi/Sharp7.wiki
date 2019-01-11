@@ -1,4 +1,4 @@
-Please refer to code of the function [ErrorText]() for the explanation
+Please refer to code of the function [ErrorText](https://github.com/fbarresi/Sharp7/wiki/Properties-and-Info-functions#errortext) for the explanation
 
 |Error name|Code|
 | -------- | --- |
