@@ -2,10 +2,10 @@ With these control function it’s possible to Start/Stop a CPU and read the PLC
 
 |Function|Purpose|
 | --- | --- |
-|[PlcColdStart]() | Puts the CPU in RUN mode performing an COLD START|
-|[PlcHotStart]()|Puts the CPU in RUN mode performing an HOT START|
-|[PlcStop]()|Puts the CPU in STOP mode|
-|[PlcGetStatus]()|Returns the CPU status (running/stopped)|
+|[PlcColdStart](https://github.com/fbarresi/Sharp7/wiki/PLC-Control-funcitions#plccoldstart) | Puts the CPU in RUN mode performing an COLD START|
+|[PlcHotStart](https://github.com/fbarresi/Sharp7/wiki/PLC-Control-funcitions#plchotstart)|Puts the CPU in RUN mode performing an HOT START|
+|[PlcStop](https://github.com/fbarresi/Sharp7/wiki/PLC-Control-funcitions#plcstop)|Puts the CPU in STOP mode|
+|[PlcGetStatus](https://github.com/fbarresi/Sharp7/wiki/PLC-Control-funcitions#plcgetstatus)|Returns the CPU status (running/stopped)|
 
 ### PlcColdStart
 #### Description
@@ -75,7 +75,9 @@ public int GetPlcStatus(ref int Status)
  
 #### Parameters
 
-
+|Name|Type|Note|
+| ------------- | ------------- | ------------- |
+|Status|int|PLC status|
 
 ##### Status values
 |Helper Const|Value|Meaning|
