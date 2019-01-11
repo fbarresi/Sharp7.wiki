@@ -24,20 +24,9 @@ public int SetSessionPassword(string Password);
 
 #### Parameters
 
-Type
-
-Dir.
-
- 
-
-Password
-
-String
-
-In
-
-8 chars UTF-8 string
-
+|Name|Type|Note|
+| ------------- | ------------- | ------------- |
+|Address|string|8 chars UTF-8 string|
  
 #### Return value
 
@@ -75,3 +64,39 @@ Gets the CPU protection level info.
 public int GetProtection(ref S7Protection Protection)
 ```
 #### Parameters
+
+|Name|Type|Note|
+| ------------- | ------------- | ------------- |
+|Protection|S7Protection|see definition below|
+
+##### Struct declaration
+```c#
+public struct S7Protection 
+{
+    public ushort sch_schal;
+    public ushort sch_par;
+    public ushort sch_rel;
+    public ushort bart_sch;
+    public ushort anl_sch;
+};
+```
+
+##### Fields description
+
+|Name|Value|Meaning|
+| ------------- | ------------- | ------------- |
+|sch_schal|1,2,3|Protection level set with the mode selector.|
+|sch_par|0,1,2,3|Password level, 0 : no password|
+|sch_rel|0,1,2,3|Valid protection level of the CPU|
+|bart_sch|0,1,2,3,4|Mode selector setting (1:RUN, 2:RUN-P, 3:STOP, 4:MRES, 0:undefined or cannot be determined)|
+|anl_sch|0,1,2|Startup switch setting (1:CRST, 2:WRST, 0:undefined, does not exist or cannot be determined)|
+
+
+See also §33.19 of "System Software for S7-300/400 System and Standard Functions"
+
+
+#### Return value
+
+* 0 : The function was accomplished with no errors.
+* Other values : see the Errors Code List. 
+
