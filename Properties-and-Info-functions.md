@@ -35,21 +35,21 @@ Returns the last operation execution time in ms. (read-only)
 ### S7Client Public info methods
 
 #### LastError
-```
+```c#
 public int LastError()
 ```
 
 Returns the last operation error.
 
 #### ErrorText
-```
+```c#
 public string ErrorText(int Error)
 ```
 
 Returns a textual explanation of Error
 
 #### ExecutionTime
-```
+```c#
 public int ExecTime()
 ```
 
