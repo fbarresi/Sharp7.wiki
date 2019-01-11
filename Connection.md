@@ -19,7 +19,7 @@ These methods allow controlling the behaviour a Client Object.
 Connects the client to the hardware at (IP, Rack, Slot) Coordinates.
 
 #### Declaration
-```
+```c#
 public int ConnectTo(String Address, int Rack, int Slot)
 ```
 
@@ -63,7 +63,7 @@ There is however some special cases for which those values ​​are fixed or ca
 Connects the client to the PLC with the parameters specified in the previous call of ConnectTo() or SetConnectionParams().
 
 #### Declaration
-```
+```c#
 public int Connect()
 ```
  
@@ -85,7 +85,7 @@ This function can be called only after a previous of ConnectTo() or SetConnectio
 Disconnects “gracefully” the S7Client from the PLC.
 
 #### Declaration
-```
+```c#
 public void Disconnect()
 ```
  
@@ -99,7 +99,7 @@ After calling this function LastError = 0 and Connected = false.
 Sets the connection resource type, i.e. the way in which the Clients connects to a PLC.
 
 #### Declaration
-```
+```c#
 public void SetConnectionType(short ConnectionType)
 ```
  
@@ -125,7 +125,7 @@ public void SetConnectionType(short ConnectionType)
 Sets internally (IP, LocalTSAP, RemoteTSAP) Coordinates.
 
 #### Declaration
-```
+```c#
 public void SetConnectionParams(String Address, int LocalTSAP, int RemoteTSAP)
 ```
 
