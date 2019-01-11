@@ -29,8 +29,8 @@ public int ConnectTo(String Address, int Rack, int Slot)
 |Name|Type|Note|
 | ------------- | ------------- | ------------- |
 |Address|string|PLC IPV4 Address e.g.: "192.168.1.10"|
-|Rack|int|see table|
-|Slot|int|see table|
+|Rack|int|see [table](https://github.com/fbarresi/Sharp7/wiki/Connection#rack-and-slot)|
+|Slot|int|see [table](https://github.com/fbarresi/Sharp7/wiki/Connection#rack-and-slot)|
 
 
 #### Return value
