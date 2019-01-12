@@ -44,6 +44,18 @@ public int ReadArea(int Area, int DBNumber, int Start, int Amount, int  WordLen,
 |S7Consts.S7AreaCT|0x1C|Counters|
 |S7Consts.S7AreaTM|0x1D|Timers|
 
+##### WordLen Table
+|Name|Value|Meaning|
+| ------------- | ------------- |
+|S7Consts.S7WLBit|0x01|Bit (inside a word)|
+|S7Consts.S7WLByte|0x02|Byte (8 bit)|
+|S7Consts.S7WLWord|0x04|Word (16 bit)|
+|S7Consts.S7WLDWord|0x06|Double Word (32 bit)|
+|S7Consts.S7WLReal|0x08|Real (32 bit float)|
+|S7Consts.S7WLCounter|0x01C|Counter (16 bit)|
+|S7Consts.S7WLTimer|0x01D|Timer (16 bit)|
+
+
 #### Return value
 
 · 0 : The Client is successfully connected (or was already connected).
@@ -77,3 +89,29 @@ Where:
 |S7Consts.S7WLTimer|2|
 
 #### Notes
+* When **WordLen = S7WLBit** the Offset (Start) must be expressed in bits.
+E.g. The Start for DB4.DBX10.3 is (10*8)+3 = 83.
+
+* Since Amount is the number of elements read, BytesRead returns the effective number of bytes.
+
+### WriteArea
+#### Description
+
+This is the main function to write data into a PLC. It’s the complementary function of ReadArea(), the parameters and their meanings are the same.
+
+The only difference is that the data is transferred from the byte buffer into PLC.
+
+#### Declaration
+```c#
+public int WriteArea(int Area, int DBNumber, int Start, int Amount, int WordLen, byte[] Buffer)
+```
+```c#
+public int WriteArea(int Area, int DBNumber, int Start, int Amount, int WordLen, byte[] Buffer, ref int BytesWritten)
+```
+
+See [ReadArea](https://github.com/fbarresi/Sharp7/wiki/IO-functions#ReadArea) for parameters and remarks.
+ 
+
+Use [S7Helper](https://github.com/fbarresi/Sharp7/wiki/S7Helper) methods to insert S7 data types (int, word, real …) into the byte buffer.
+
+ 
