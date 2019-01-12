@@ -1,7 +1,7 @@
 ### [Home](https://github.com/fbarresi/Sharp7/wiki/Home)
 ### [S7Client](https://github.com/fbarresi/Sharp7/wiki/S7Client)
 #### [Get connected](https://github.com/fbarresi/Sharp7/wiki/Connection)
-#### [I/O functions](https://github.com/fbarresi/Sharp7/wiki/)
+#### [I/O functions](https://github.com/fbarresi/Sharp7/wiki/IO-functions)
 #### [System Info functions](https://github.com/fbarresi/Sharp7/wiki/System-information-functions)
 #### [PLC control functions](https://github.com/fbarresi/Sharp7/wiki/PLC-Control-functions)
 #### [Security functions](https://github.com/fbarresi/Sharp7/wiki/Security-functions)
