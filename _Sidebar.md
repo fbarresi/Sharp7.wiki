@@ -6,6 +6,6 @@
 #### [PLC control functions](https://github.com/fbarresi/Sharp7/wiki/PLC-Control-functions)
 #### [Security functions](https://github.com/fbarresi/Sharp7/wiki/Security-functions)
 #### [Properties and info](https://github.com/fbarresi/Sharp7/wiki/Properties-and-Info-functions)
+#### [ErrorCodes](https://github.com/fbarresi/Sharp7/wiki/Error-codes)
 ### [S7Helper](https://github.com/fbarresi/Sharp7/wiki/S7Helper)
 ### [S7MultiVar](https://github.com/fbarresi/Sharp7/wiki/S7MultiVar)
-### [ErrorCodes](https://github.com/fbarresi/Sharp7/wiki/Error-codes)
