@@ -2,11 +2,11 @@ These methods allow controlling the behaviour a Client Object.
 
 |Function|Purpose|
 | ------------- | ------------- |
-|[ConnectTo](https://github.com/fbarresi/Sharp7/wiki/Connection/_edit#connectto)|Connects a S7Client object to a PLC.|
-|[Connect](https://github.com/fbarresi/Sharp7/wiki/Connection/_edit#connect)|Connects a S7Client object to a PLC with implicit parameters.|
-|[Disconnect](https://github.com/fbarresi/Sharp7/wiki/Connection/_edit#disconnect)|Disconnects a S7Client.|
-|[SetConnectionType](https://github.com/fbarresi/Sharp7/wiki/Connection/_edit#setconnectiontype)|Sets the connection type (PG/OP/S7Basic)|
-|[SetConnectionParams](https://github.com/fbarresi/Sharp7/wiki/Connection/_edit#setconnectionparams)|Sets Address, Local and Remote TSAP for the connection.|
+|[ConnectTo](https://github.com/fbarresi/Sharp7/wiki/Connection#connectto)|Connects a S7Client object to a PLC.|
+|[Connect](https://github.com/fbarresi/Sharp7/wiki/Connection#connect)|Connects a S7Client object to a PLC with implicit parameters.|
+|[Disconnect](https://github.com/fbarresi/Sharp7/wiki/Connection#disconnect)|Disconnects a S7Client.|
+|[SetConnectionType](https://github.com/fbarresi/Sharp7/wiki/Connection#setconnectiontype)|Sets the connection type (PG/OP/S7Basic)|
+|[SetConnectionParams](https://github.com/fbarresi/Sharp7/wiki/Connection#setconnectionparams)|Sets Address, Local and Remote TSAP for the connection.|
 
 
 
