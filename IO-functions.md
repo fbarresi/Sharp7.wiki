@@ -251,11 +251,11 @@ public struct S7BlockInfo {
     public int SBBLength;  // SBB Length
     public int CheckSum;   // Checksum
     public int Version;    // Version (BCD 00<HI><LO>)
-    public string;         // Code date
-    public string;        // Interface date
-    public string;        // Author
-    public string;        // Family
-    public string;        // Header
+    public string CodeDate;
+    public string IntfDate;
+    public string Author;
+    public string Family;
+    public string Header;
 };
 ```
 
