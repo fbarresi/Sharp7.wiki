@@ -7,7 +7,7 @@ It’s designed to work with small hardware .NET-based or even for large project
 ## Main features
 
 - Fully standard “safe managed” C# code without any dependencies.
-- Virtually every hardware with an Ethernet adapter able to run a .NET Core can be connected to an S7 PLC.
+- Virtually every hardware with an Ethernet adapter able to run a dotnet standard 2.0 can be connected to an S7 PLC.
 - Packed protocol headers to improve performances.
 - Helper class to access to all S7 types without worrying about Little-Big endian conversion.
 - Built against .Net 4.0 and dotnet stardard 2.0
