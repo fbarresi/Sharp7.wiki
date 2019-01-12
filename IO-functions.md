@@ -40,13 +40,14 @@ public int ReadArea(int Area, int DBNumber, int Start, int Amount, int  WordLen,
 |S7Consts.S7AreaPE|0x81|Process inputs|
 |S7Consts.S7AreaPA|0x82|Process outputs|
 |S7Consts.S7AreaMK|0x83|Merkers|
-|S7Consts.S7AreaDB|0x84|DB|
+|S7Consts.S7AreaDB|0x84|Datablocks|
 |S7Consts.S7AreaCT|0x1C|Counters|
 |S7Consts.S7AreaTM|0x1D|Timers|
 
 ##### WordLen Table
+
 |Name|Value|Meaning|
-| ------------- | ------------- |
+| ------------- | ------------- | ------------- |
 |S7Consts.S7WLBit|0x01|Bit (inside a word)|
 |S7Consts.S7WLByte|0x02|Byte (8 bit)|
 |S7Consts.S7WLWord|0x04|Word (16 bit)|
@@ -58,9 +59,8 @@ public int ReadArea(int Area, int DBNumber, int Start, int Amount, int  WordLen,
 
 #### Return value
 
-· 0 : The Client is successfully connected (or was already connected).
-
-· Other values : see the Errors Code List. 
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
 
 #### Remarks
 
@@ -108,10 +108,166 @@ public int WriteArea(int Area, int DBNumber, int Start, int Amount, int WordLen,
 ```c#
 public int WriteArea(int Area, int DBNumber, int Start, int Amount, int WordLen, byte[] Buffer, ref int BytesWritten)
 ```
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
 
 See [ReadArea](https://github.com/fbarresi/Sharp7/wiki/IO-functions#ReadArea) for parameters and remarks.
  
 
 Use [S7Helper](https://github.com/fbarresi/Sharp7/wiki/S7Helper) methods to insert S7 data types (int, word, real …) into the byte buffer.
 
- 
+### ReadMultiVars
+#### Description
+
+This is function allows to read different kind of variables from a PLC in a single call.
+With it you can read DB, Inputs, Outputs, Merkers, Timers and Counters.
+
+#### Declaration
+```c#
+public int ReadMultiVars(S7DataItem[] Items, int ItemsCount)
+```
+#### Parameters
+|Name|Type|Note|
+| ------------- | ------------- | ------------- |
+|Items|S7DataItem[]|see below|
+|ItemsCount|int|Number of Items to read|
+
+##### S7DataItem struct description
+|Field|Type|Meaning|
+| ------------- | ------------- | ------------- |
+|Area|int|Area identifier|
+|WordLen|int|Word size|
+|Result|int|Item operation result<sup>*</sup>|
+|DBNumber|int|DB Number (only if  Area = S7AreaDB, otherwise is ignored)|
+|Start|int|Offset to start|
+|Amount|int|Amount of words to read|
+|pData|IntPtr|Pointer to user's buffer|
+
+(<sup>*</sup>: Since could happen that some variables are read, some other not because maybe they don't exist in PLC. Is important to check the single item Result)
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+
+#### Remarks
+
+To use ReadMultiVars a special class is supplied [S7MultiVar](https://github.com/fbarresi/Sharp7/wiki/S7MultiVar) that avoids the use of unsafe code (since there is a IntPtr)
+
+Due the different kind of variables involved , there is no split feature available for this function, so **the maximum data size must not exceed the PDU size**.
+
+The advantage of this function becomes big when you have many small noncontiguous variables to be read.
+
+### WriteMultiVars
+#### Description
+
+This is function allows to write different kind of variables from a PLC in a single call.
+With it you can read DB, Inputs, Outputs, Merkers, Timers and Counters.
+
+#### Declaration
+```c#
+public int WriteMultiVars(S7DataItem[] Items, int ItemsCount)
+```
+
+See [ReadMultiVars](https://github.com/fbarresi/Sharp7/wiki/IO-functions#ReadMultiVars) for parameters and remarks.
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+
+## Lean Data I/O functions
+
+These are utility functions that simplify the use of ReadArea and WriteArea.
+
+They call internally ReadArea and WriteArea passing the correct Area and  WordLen.
+
+|Function|Purpose|
+| ------------- | ------------- |
+|DBRead|Reads a part of a DB |
+|DBWrite|Writes a part of a DB |
+|ABRead|Reads a part of IPU area |
+|ABWrite|Writes a part of IPU area |
+|EBRead|Reads a part of IPI area |
+|EBWrite|Writes a part of IPI area |
+|MBRead|Reads a part of Merkers area |
+|MBWrite|Writes a part of Merkers area |
+|TMRead|Reads timers |
+|TMWrite|Write timers |
+|CTRead|Reads counters |
+|CTWrite|Write counters |
+
+## Block oriented functions
+
+|Function|Purpose|
+| ------------- | ------------- |
+| [GetAgBlockInfo](https://github.com/fbarresi/Sharp7/wiki/IO-functions#GetAgBlockInfo) |Returns info about a given block in PLC memory|
+| [DBGet](https://github.com/fbarresi/Sharp7/wiki/IO-functions#DBGet) |Uploads a DB from the PLC|
+| [DBFill](https://github.com/fbarresi/Sharp7/wiki/IO-functions#DBFill) |Fills a DB into the PLC with a given value |
+
+### GetAgBlockInfo
+#### Description
+
+Returns some information about a given block.
+This function is very useful if you need to read or write data in a DB which you do not know the size in advance (see MC7Size field).
+
+This function is also internally used by DBGet.
+
+#### Declaration
+```c#
+public int GetAgBlockInfo(int BlockType, int BlockNumber, ref S7BlockInfo Block)
+```
+
+#### Parameters
+|Name|Type|Note|
+| ------------- | ------------- | ------------- |
+|BlockType|int|Type of Block that we need|
+|BlockNum|int|Number of Block|
+|Block| S7BlockInfo |S7BlockInfo struct|
+
+##### BlockType values
+|Helper constant|Type|Value|
+| ------------- | ------------- | ------------- |
+|S7Consts.Block_OB|OB|0x38|
+|S7Consts.Block_DB|DB|0x42|
+|S7Consts.Block_SDB|SDB|0x42|
+|S7Consts.Block_FC|FC|0x43|
+|S7Consts.Block_SFC|SFC|0x44|
+|S7Consts.Block_FB|FB|0x45|
+|S7Consts.Block_SFB|SFB|0x46|
+
+##### S7BlockInfo struct
+```c#
+public struct S7BlockInfo {
+    public int BlkType;    // Block Type (see SubBlkType table)
+    public int BlkNumber;  // Block number
+    public int BlkLang;    // Block Language (see LangType Table)
+    public int BlkFlags;   // Block flags (bitmapped)
+    public int MC7Size;    // The real size in bytes
+    public int LoadSize;   // Load memory size
+    public int LocalData;  // Local data
+    public int SBBLength;  // SBB Length
+    public int CheckSum;   // Checksum
+    public int Version;    // Version (BCD 00<HI><LO>)
+    public string;         // Code date
+    public string;        // Interface date
+    public string;        // Author
+    public string;        // Family
+    public string;        // Header
+};
+```
+
+This struct is filled by the function, some fields require additional info:
+
+##### SubBlockType table
+//todo
+
+##### LangType table
+//todo
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
