@@ -262,12 +262,144 @@ public struct S7BlockInfo {
 This struct is filled by the function, some fields require additional info:
 
 ##### SubBlockType table
-//todo
+||Value|Type|
+| ------------- | ------------- | ------------- |
+|SubBlk_OB|0x08|OB|
+|SubBlk_DB|0x0A|DB|
+|SubBlk_SDB|0x0B|SDB|
+|SubBlk_FC|0x0C|FC|
+|SubBlk_SFC|0x0D|SFC|
+|SubBlk_FB|0x0E|FB|
+|SubBlk_SFB|0x0E|SFB|
 
 ##### LangType table
-//todo
+||Value|Language|
+| ------------- | ------------- | ------------- |
+|BlockLangAWL|0x01|AWL|
+|BlockLangKOP|0x02|KOP|
+|BlockLangFUP|0x03|FUP|
+|BlockLangSCL|0x04|SCL|
+|BlockLangDB|0x05|DB|
+|BlockLangGRAPH|0x06|GRAPH|
 
 #### Return value
 
 * 0 : The Client is successfully connected (or was already connected).
 * Other values : see the Errors Code List. 
+
+### DBGet
+#### Description
+
+Read an entire DB from the PLC without the need of specifying its size. As output SizeRead will contain the size read.
+
+This function is not subject to the security level set.
+
+#### Declaration
+```c#
+public int DBGet(int DBNumber, byte[] usrData, ref int Size)
+```
+
+#### Parameters
+
+|Name|Type|Meaning|
+| ------------- | ------------- | ------------- |
+|DBNumber|int|DB Number|
+|usrData|byte[]|user buffer|
+|Size|byte[]|In -> Buffer size supplied / Out -> Number of bytes read|
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+
+#### Remarks
+
+This function first gathers the DB size via GetAgBlockInfo then calls ReadArea if the Buffer size is greater than the DB size, otherwise returns an error.
+ 
+
+### DBFill
+
+#### Description
+
+Fills a DB in AG with a given byte pattern (int) without the need of specifying its size.
+
+
+#### Declaration
+```c#
+public int Cli_DBFill(int DBNumber, int FillChar);
+```
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+
+#### Remarks
+
+Fillchar is an integer for efficiency reasons, only the lowest byte is used.
+
+
+## Date/Time functions
+
+These functions allow to read/modify the date and time of a PLC.
+
+Imagine a production line in which each PLC saves the data with date/time field inside, it is very important that the date be up to date.
+
+Both CP X43 and internal PN allow to synchronize date and time but you need an NTP server, and in some cases (old hardware or CP343-1 Lean or old firmware release) this doesn’t work properly.
+
+Sharp7, since it uses the same method of S7 Manager, always works.
+
+|Function|Purpose|
+| ------------- | ------------- |
+|[GetPlcDateTime](https://github.com/fbarresi/Sharp7/wiki/IO-functions#GetPlcDateTime)|Returns the PLC date/time|
+|[SetPlcDateTime](https://github.com/fbarresi/Sharp7/wiki/IO-functions#SetPlcDateTime)|Sets the PLC date/time with a given value|
+|[SetPlcSystemDateTime](https://github.com/fbarresi/Sharp7/wiki/IO-functions#SetPlcSystemDateTime)|Sets the PLC date/time with the host (PC) date/time|
+
+
+### GetPlcDateTime
+#### Description
+
+Reads PLC date and time into a C# DateTime class instance.
+
+#### Declaration
+```c#
+public int GetPlcDateTime(ref DateTime DT)
+```
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+ 
+
+### SetPlcDateTime
+#### Description
+
+Sets the PLC date and time.
+
+#### Declaration
+```c#
+public int SetPlcDateTime(DateTime DT)
+```
+
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+ 
+
+### SetPlcSystemDateTime
+#### Description
+
+Sets the PLC date and time in accord to the PC system Date/Time.
+
+#### Declaration
+```c#
+public int SetPlcSystemDateTime()
+```
+ 
+#### Return value
+
+* 0 : The Client is successfully connected (or was already connected).
+* Other values : see the Errors Code List. 
+ 
