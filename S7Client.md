@@ -12,7 +12,8 @@ however they can work in 300/400 compatibility mode and some functions can be ex
 
 - CP (Communication processor - 343/443/IE)
 ```
-It’s possible to communicate with them, and see their internal SDBs, although it's not such a useful thing, or you can use SZL information for debug purpose.
+It’s possible to communicate with them, and see their internal SDBs, 
+although it's not such a useful thing, or you can use SZL information for debug purpose.
 ```
 
 ## S7 1200/1500 Notes
