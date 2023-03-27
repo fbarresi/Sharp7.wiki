@@ -48,7 +48,7 @@ There is however some special cases for which those values ​​are fixed or ca
 
 |PLC|Rack|Slot||
 | ------------- | ------------- | ------------- | ------------- |
-|S7 300 CPU| 0 | 1 | always |
+|S7 300 CPU| 0 | 2 | almost always, but according to the hw config|
 |S7 400 CPU| not fixed |not fixed | according to the hw config |
 | WinAC CPU | not fixed |not fixed | according to the hw config |
 | S7 1200 CPU | 0 |0 or 1 |  |
