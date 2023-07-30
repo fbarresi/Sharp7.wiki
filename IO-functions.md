@@ -59,8 +59,8 @@ public int ReadArea(int Area, int DBNumber, int Start, int Amount, int  WordLen,
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
-* Other values : see the Errors Code List. 
+- 0 : The function succeeded.
+- Other values : see the Errors Code List. 
 
 #### Remarks
 
@@ -110,8 +110,8 @@ public int WriteArea(int Area, int DBNumber, int Start, int Amount, int WordLen,
 ```
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
-* Other values : see the Errors Code List. 
+- 0 : The function succeeded.
+- Other values : see the Errors Code List. 
 
 See [ReadArea](https://github.com/fbarresi/Sharp7/wiki/IO-functions#ReadArea) for parameters and remarks.
  
@@ -149,7 +149,7 @@ public int ReadMultiVars(S7DataItem[] Items, int ItemsCount)
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
 
 #### Remarks
@@ -175,7 +175,7 @@ See [ReadMultiVars](https://github.com/fbarresi/Sharp7/wiki/IO-functions#ReadMul
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
 
 ## Lean Data I/O functions
@@ -284,7 +284,7 @@ This struct is filled by the function, some fields require additional info:
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
 
 ### DBGet
@@ -309,7 +309,7 @@ public int DBGet(int DBNumber, byte[] usrData, ref int Size)
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
 
 #### Remarks
@@ -331,7 +331,7 @@ public int Cli_DBFill(int DBNumber, int FillChar);
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
 
 #### Remarks
@@ -368,7 +368,7 @@ public int GetPlcDateTime(ref DateTime DT)
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
  
 
@@ -384,7 +384,7 @@ public int SetPlcDateTime(DateTime DT)
 
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
  
 
@@ -400,6 +400,6 @@ public int SetPlcSystemDateTime()
  
 #### Return value
 
-* 0 : The Client is successfully connected (or was already connected).
+* 0 : The function succeeded.
 * Other values : see the Errors Code List. 
  
