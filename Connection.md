@@ -35,9 +35,9 @@ public int ConnectTo(String Address, int Rack, int Slot)
 
 #### Return value
 
-· 0 : The Client is successfully connected (or was already connected).
+- 0 : The Client is successfully connected (or was already connected).
 
-· Other values : see the Errors Code List. 
+- Other values : see the Errors Code List. 
 
 
 ##### Rack and Slot
@@ -69,8 +69,8 @@ public int Connect()
  
 #### Return value
 
-· 0 : The Client is successfully connected (or was already connected).
-· Other values : see the Errors Code List. 
+- 0 : The Client is successfully connected (or was already connected).
+- Other values : see the Errors Code List. 
  
 
 ##### Remarks
